@@ -71,6 +71,26 @@ export function ArchitectureToolbar({
   );
 }
 
+export function CanvasShell({ fullscreen, ref, children }: {
+  fullscreen: boolean;
+  ref: Ref<HTMLDivElement>;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      ref={ref}
+      data-slot="architecture-canvas"
+      className={`rounded-xl border bg-canvas-sheen ${
+        fullscreen
+          ? "fixed inset-4 z-[80] mt-0 flex flex-col border-ui-outline/15 bg-ui-panel/96 p-4 shadow-fullscreen backdrop-blur"
+          : "relative border-ui-outline/10 p-2 sm:p-3"
+      }`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function CanvasActions({
   onFit, onExport, onImport, onPrint, onToggleFullscreen, onDetails,
   fullscreen, hasRun, showDetails, detailsOpen, detailsId, detailsButtonRef, portalContainer,

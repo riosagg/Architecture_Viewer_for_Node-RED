@@ -134,6 +134,16 @@ test("toolbar uses short translated labels with descriptive accessible names and
   assert.ok(!empty.includes(">PASS</span>"));
 });
 
+test("fullscreen fallback anchors the canvas to the viewport without competing position classes", () => {
+  for (const fullscreen of [false, true]) {
+    const html = render(architectureUi.CanvasShell, { fullscreen, ref: null, children: "Graph" });
+    const classes = /class="([^"]+)"/.exec(html)[1].split(/\s+/);
+    const positions = classes.filter(token => ["static", "relative", "absolute", "fixed", "sticky"].includes(token));
+    assert.deepEqual(positions, [fullscreen ? "fixed" : "relative"]);
+    assert.equal(classes.includes("inset-4"), fullscreen);
+  }
+});
+
 test("canvas actions provide a named snapshot menu and a keyboard-accessible details trigger", () => {
   const html = render(CanvasActions, {
     onFit: () => {}, onExport: () => {}, onImport: () => {}, onToggleFullscreen: () => {}, onDetails: () => {},

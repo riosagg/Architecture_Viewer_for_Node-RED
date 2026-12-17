@@ -57,7 +57,7 @@ import {
   VISUAL_SNAPSHOT_SCHEMA_VERSION,
 } from "./architecture-snapshot";
 import { ArchitectureInspector } from "./architecture-inspector";
-import { ArchitectureToolbar, CanvasActions } from "./architecture-controls";
+import { ArchitectureToolbar, CanvasActions, CanvasShell } from "./architecture-controls";
 import { DESKTOP_INSPECTOR_QUERY, useDesktopLayout } from "./use-desktop-layout";
 import { ArchitectureFlowEdge, type ArchitectureFlowEdgeData } from "./flow-edge";
 import { ArchitectureFlowNode, type ArchitectureFlowNodeData } from "./architecture-node";
@@ -768,15 +768,7 @@ export function ArchitectureCanvas({
             </div>
           ) : null}
 
-          <div
-            ref={setCanvasShell}
-            data-slot="architecture-canvas"
-            className={`relative rounded-xl border border-ui-outline/10 bg-canvas-sheen p-2 sm:p-3 ${
-              isCanvasFullscreen
-                ? "fixed inset-4 z-[80] mt-0 flex flex-col border-ui-outline/15 bg-ui-panel/96 p-4 shadow-fullscreen backdrop-blur"
-                : ""
-            }`}
-          >
+          <CanvasShell ref={setCanvasShell} fullscreen={isCanvasFullscreen}>
             <CanvasActions
               onPrint={() => {
                 if (selectedRun) {
@@ -830,7 +822,7 @@ export function ArchitectureCanvas({
                 </ReactFlow>
               </div>
             </div>
-          </div>
+          </CanvasShell>
 
           <div className="mt-4">
             <SignalLegend visibleSignals={visibleSignals} showScenarioMarker={Boolean(selectedScenario)} />
