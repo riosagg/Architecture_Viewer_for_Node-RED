@@ -76,10 +76,14 @@ export function CanvasShell({ fullscreen, ref, children }: {
   ref: Ref<HTMLDivElement>;
   children: ReactNode;
 }) {
+  const { t } = useI18n();
   return (
     <div
       ref={ref}
       data-slot="architecture-canvas"
+      role={fullscreen ? "dialog" : undefined}
+      aria-modal={fullscreen || undefined}
+      aria-label={fullscreen ? t("Fullscreen canvas") : undefined}
       className={`rounded-xl border bg-canvas-sheen ${
         fullscreen
           ? "fixed inset-4 z-[80] mt-0 flex flex-col border-ui-outline/15 bg-ui-panel/96 p-4 shadow-fullscreen backdrop-blur"
@@ -114,7 +118,7 @@ export function CanvasActions({
     <div data-slot="canvas-actions" className="mb-2 flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap gap-1.5">
         <ActionButton label={t("Fit view")} icon={<ScanSearch aria-hidden="true" className="size-3.5" />} onClick={onFit} />
-        <ActionButton label={t(fullscreen ? "Exit fullscreen" : "Fullscreen canvas")} icon={fullscreen ? <Minimize2 aria-hidden="true" className="size-3.5" /> : <Maximize2 aria-hidden="true" className="size-3.5" />} onClick={onToggleFullscreen} />
+        <ActionButton slot="fullscreen-toggle" label={t(fullscreen ? "Exit fullscreen" : "Fullscreen canvas")} icon={fullscreen ? <Minimize2 aria-hidden="true" className="size-3.5" /> : <Maximize2 aria-hidden="true" className="size-3.5" />} onClick={onToggleFullscreen} />
       </div>
       <div className="flex gap-1.5">
         {onPrint ? <button type="button" className={`${buttonClass} disabled:cursor-not-allowed disabled:opacity-40`} disabled={!hasRun} onClick={onPrint}>
@@ -144,6 +148,6 @@ export function CanvasActions({
   );
 }
 
-function ActionButton({ label, icon, onClick }: { label: string; icon: ReactNode; onClick: () => void }) {
-  return <button type="button" onClick={onClick} className={buttonClass}>{icon}<span>{label}</span></button>;
+function ActionButton({ label, icon, onClick, slot }: { label: string; icon: ReactNode; onClick: () => void; slot?: string }) {
+  return <button type="button" data-slot={slot} onClick={onClick} className={buttonClass}>{icon}<span>{label}</span></button>;
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { restoreFocus } from "../src/lib/focus-return.mjs";
+import { handleCanvasKey, isolateCanvas, restoreFocus } from "../src/lib/focus-return.mjs";
 
 function fixture() {
   const document = { body: null, activeElement: null };
@@ -67,4 +67,45 @@ test("absence of a valid target returns null without focusing body", () => {
   assert.equal(restoreFocus([document.body, null, element("detached", { connected: false })]), null);
   assert.equal(document.activeElement, document.body);
   assert.deepEqual(calls, []);
+});
+
+test("fallback isolates siblings at every level and restores only the elements it changed", () => {
+  const body = {};
+  const language = { inert: false }, run = { inert: false }, hidden = { inert: true };
+  const page = { parentElement: body, inert: false };
+  const canvas = { ownerDocument: { body }, parentElement: page, inert: false };
+  page.children = [run, canvas, hidden];
+  body.children = [language, page];
+  const release = isolateCanvas(canvas);
+  assert.deepEqual([language, run, hidden, page, canvas].map(el => el.inert), [true, true, true, false, false]);
+  release();
+  assert.deepEqual([language, run, hidden, page, canvas].map(el => el.inert), [false, false, true, false, false]);
+});
+
+test("Tab wraps in both directions only at the fallback canvas boundaries", () => {
+  const { element, document } = fixture();
+  const controls = ["first", "middle", "last", "disabled"].map((name, i) => ({
+    ...element(name, { disabled: i === 3 }), tabIndex: 0, closest: () => null,
+  }));
+  const canvas = { ownerDocument: document, querySelectorAll: () => controls };
+  for (const [start, shiftKey, overlay, end] of [[0, true, false, 2], [2, false, false, 0], [1, false, false, 1], [0, true, true, 0]]) {
+    document.activeElement = controls[start];
+    let prevented = false;
+    handleCanvasKey({ key: "Tab", shiftKey, preventDefault() { prevented = true; } }, canvas, overlay, assert.fail);
+    assert.equal(prevented, start !== end);
+    assert.equal(document.activeElement, controls[end]);
+  }
+});
+
+test("Escape belongs to print or details before the fallback canvas", () => {
+  let exits = 0;
+  const exit = () => { exits++; };
+  const escape = { key: "Escape" };
+  handleCanvasKey(escape, {}, true, exit);
+  handleCanvasKey({ ...escape, defaultPrevented: true }, {}, false, exit);
+  handleCanvasKey({ ...escape, repeat: true }, {}, false, exit);
+  handleCanvasKey({ ...escape, isComposing: true }, {}, false, exit);
+  assert.equal(exits, 0);
+  handleCanvasKey(escape, {}, false, exit);
+  assert.equal(exits, 1);
 });

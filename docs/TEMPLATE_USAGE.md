@@ -34,6 +34,7 @@ first; role, mappings, rules, and JSON are in expandable sections.
 | Run information | Full run id and export source |
 | Routes | Change which signals are shown |
 | Focus | Emphasize the selected context |
+| Fullscreen canvas | Expand the diagram. Choose **Exit fullscreen** to return. |
 | All signal types | Open the complete legend; the compact legend follows visible signal types |
 | Snapshot | Export or import a saved diagram view |
 | Print / PDF | Fit the whole diagram on page 1 and print validation details on following pages |
@@ -43,6 +44,9 @@ Below 1280px, selection opens a details sheet. Wider screens use a side panel;
 fullscreen always uses the sheet. Closing details keeps the selection and
 viewport, and returns focus to the invoking control. If that control disappears
 when switching to the wide layout, focus returns to the side panel.
+
+If the browser blocks fullscreen, the diagram expands within the tab instead.
+In this mode, Esc closes details or Print / PDF first. Press Esc again to exit.
 
 PASS, FAIL, and UNKNOWN retain their meanings in negative tests. A negative-test
 label describes the scenario; it does not turn an actual FAIL into a success.
@@ -58,6 +62,10 @@ source makes the derived node FAIL; incomplete coverage stays UNKNOWN.
 表示状態の保存と復元には「スナップショット」を使います。
 狭い画面では詳細パネルが開きます。閉じても選択と表示位置は残り、「詳細」から開き直せます。
 異常系テストでも、失敗した検証結果はFAILのまま表示します。
+
+図の上の「キャンバスを全画面表示」で図を広げ、「全画面表示を終了」で元に戻します。
+ブラウザーが全画面表示を許可しない場合は、タブ内で図が広がります。
+このとき詳細や「印刷 / PDF」を開いていれば、Escでその画面だけが閉じ、もう一度押すと元の表示に戻ります。
 
 復元時は、読み込み済みの同一IDの実行結果を優先するため、保存時と異なる結果が表示されることがあります。
 一致する結果がない場合だけ、保存データを使う `snapshot-only` になります。

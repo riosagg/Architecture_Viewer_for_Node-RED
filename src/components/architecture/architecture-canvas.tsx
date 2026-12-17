@@ -16,11 +16,11 @@ import {
   type NodeTypes,
   type Viewport,
 } from "@xyflow/react";
-import { type ChangeEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type ChangeEvent, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { restoreFocus } from "@/lib/focus-return.mjs";
+import { handleCanvasKey, isolateCanvas, restoreFocus } from "@/lib/focus-return.mjs";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import {
   Card,
@@ -307,22 +307,27 @@ export function ArchitectureCanvas({
     };
   }, [canvasShell]);
 
-  useEffect(() => {
-    if (!isCanvasExpandedFallback) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !event.defaultPrevented && !detailsOpen) {
-        setIsCanvasExpandedFallback(false);
-      }
+  useLayoutEffect(() => {
+    if (!isCanvasExpandedFallback || !canvasShell) return;
+    const release = isolateCanvas(canvasShell);
+    const toggle = canvasShell.querySelector<HTMLButtonElement>("[data-slot=fullscreen-toggle]");
+    toggle?.focus({ preventScroll: true });
+    return () => {
+      release();
+      restoreFocus([toggle]);
     };
+  }, [canvasShell, isCanvasExpandedFallback]);
 
+  useEffect(() => {
+    if (!isCanvasExpandedFallback || !canvasShell) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      handleCanvasKey(event, canvasShell, detailsOpen || !!printReport, () => setIsCanvasExpandedFallback(false));
+    };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [detailsOpen, isCanvasExpandedFallback]);
+  }, [canvasShell, detailsOpen, isCanvasExpandedFallback, printReport]);
 
   useEffect(() => {
     if (!reactFlowInstance) {
@@ -701,17 +706,6 @@ export function ArchitectureCanvas({
     <>
     <Sheet open={useDetailsSheet && detailsOpen} onOpenChange={setDetailsOpen}>
     <section data-slot="architecture-dashboard" className="rounded-xl border border-ui-outline/10 bg-ui-panel p-3 text-ui-heading sm:p-4">
-      <input
-        ref={importInputRef}
-        type="file"
-        accept="application/json,.json"
-        aria-label={t("Import snapshot")}
-        className="hidden"
-        onChange={(event) => {
-          void handleImportSnapshot(event);
-        }}
-      />
-
       <header className="mb-3 space-y-2">
         <h1 className="break-words text-lg font-semibold leading-snug text-ui-heading sm:text-xl">{displayPack.canvasTitle}</h1>
         <details data-slot="pack-information" className="text-xs text-ui-muted">
@@ -769,6 +763,14 @@ export function ArchitectureCanvas({
           ) : null}
 
           <CanvasShell ref={setCanvasShell} fullscreen={isCanvasFullscreen}>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              aria-label={t("Import snapshot")}
+              className="hidden"
+              onChange={event => { void handleImportSnapshot(event); }}
+            />
             <CanvasActions
               onPrint={() => {
                 if (selectedRun) {

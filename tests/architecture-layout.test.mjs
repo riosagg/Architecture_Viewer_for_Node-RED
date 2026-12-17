@@ -141,6 +141,9 @@ test("fullscreen fallback anchors the canvas to the viewport without competing p
     const positions = classes.filter(token => ["static", "relative", "absolute", "fixed", "sticky"].includes(token));
     assert.deepEqual(positions, [fullscreen ? "fixed" : "relative"]);
     assert.equal(classes.includes("inset-4"), fullscreen);
+    assert.equal(html.includes('role="dialog"'), fullscreen);
+    assert.equal(html.includes('aria-modal="true"'), fullscreen);
+    assert.equal(html.includes('aria-label="Fullscreen canvas"'), fullscreen);
   }
 });
 
@@ -150,6 +153,7 @@ test("canvas actions provide a named snapshot menu and a keyboard-accessible det
     fullscreen: false, hasRun: true, showDetails: true, detailsOpen: false, detailsId: "details-panel", detailsButtonRef: null,
   }, "ja");
   assert.match(html, /スナップショット/);
+  assert.match(html, /data-slot="fullscreen-toggle"/);
   assert.match(html, /aria-haspopup="dialog" aria-expanded="false" aria-controls="details-panel"/);
   assert.match(html, /詳細/);
 });
