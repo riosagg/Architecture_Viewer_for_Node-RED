@@ -1,0 +1,162 @@
+/* Default appearance. Put downstream changes in theme-overrides.css. */
+:root {
+  --theme-font-sans: Arial, Helvetica, sans-serif;
+  --theme-font-mono: "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --theme-font-size: 16px;
+  --theme-color-scheme: dark;
+  --theme-spacing: 0.25rem;
+  --xy-background-color: transparent;
+  --theme-page-width: 1680px;
+  --theme-inspector-width: 380px;
+  --theme-radius-lane: 24px;
+
+  /* Surfaces, typography, interaction, and validation states. */
+  --theme-page: #080c0c;
+  --theme-panel: #070b0b;
+  --theme-viewport: #07100f;
+  --theme-control: #09100f;
+  --theme-lane: #0b1212;
+  --theme-input: #0c1211;
+  --theme-inspector: #0d1312;
+  --theme-node: #111817;
+  --theme-node-hover: #16201e;
+  --theme-edge-label: #050c0e;
+  --theme-on-accent: #06100f;
+  --theme-heading: #ffffff;
+  --theme-body-strong: #f1f5f9;
+  --theme-body: #e2e8f0;
+  --theme-body-soft: #cbd5e1;
+  --theme-muted: #94a3b8;
+  --theme-subtle: #64748b;
+  --theme-outline: #ffffff;
+  --theme-highlight: #ffffff;
+  --theme-low: #000000;
+  --theme-shadow-color: #000000;
+  --theme-accent: #67e8f9;
+  --theme-accent-soft: #a5f3fc;
+  --theme-accent-text: #cffafe;
+  --theme-accent-faint: #ecfeff;
+  --theme-accent-fill: #22d3ee;
+  --theme-success: #6ee7b7;
+  --theme-success-fill: #34d399;
+  --theme-success-text: #d1fae5;
+  --theme-danger: #fca5a5;
+  --theme-danger-soft: #fecaca;
+  --theme-danger-fill: #ef4444;
+  --theme-danger-text: #fee2e2;
+  --theme-danger-surface: #450a0a;
+  --theme-warning: #fcd34d;
+  --theme-warning-fill: #fbbf24;
+  --theme-warning-text: #fef3c7;
+  --theme-proof: #c4b5fd;
+  --theme-proof-fill: #a78bfa;
+  --theme-proof-text: #ede9fe;
+  --theme-neutral: #cbd5e1;
+  --theme-neutral-fill: #94a3b8;
+  --theme-neutral-text: #f1f5f9;
+
+  /* Signal colors are shared by edges, lanes, and the legend. */
+  --signal-content: var(--theme-accent);
+  --signal-control: #7dd3fc;
+  --signal-assertion: #a5b4fc;
+  --signal-policy: var(--theme-success);
+  --signal-delivery: var(--theme-body);
+  --signal-payment: var(--theme-proof);
+  --signal-entitlement: var(--signal-policy);
+  --signal-key: var(--theme-warning);
+  --signal-relay: var(--signal-delivery);
+  --signal-forbidden: var(--theme-danger);
+  --signal-control-dash: 5 4;
+  --signal-assertion-dash: 2 5;
+  --signal-policy-dash: 6 4 2 4;
+  --signal-delivery-dash: 2 6;
+  --signal-payment-dash: 4 5;
+  --signal-entitlement-dash: 2 5;
+  --signal-key-dash: 6 4 2 4;
+  --signal-relay-dash: 2 6;
+  --signal-forbidden-dash: 4 5;
+  --theme-edge-width: 1.6px;
+  --theme-edge-width-related: 2px;
+  --theme-edge-width-selected: 2.65px;
+  --theme-edge-marker: #cbd5e1;
+  --theme-grid: rgb(148 163 184 / 10%);
+  --theme-canvas-sheen: radial-gradient(circle at top left, rgb(34 211 238 / 12%), transparent 28%), linear-gradient(180deg, rgb(255 255 255 / 4.5%), rgb(255 255 255 / 2%));
+
+  --theme-shadow-node: 0 12px 28px rgb(0 0 0 / 18%);
+  --theme-shadow-node-related: 0 12px 28px rgb(0 0 0 / 22%);
+  --theme-shadow-node-selected: 0 0 0 1px rgb(103 232 249 / 16%), 0 12px 28px rgb(0 0 0 / 24%);
+  --theme-shadow-lane: 0 18px 48px rgb(0 0 0 / 26%);
+  --theme-shadow-lane-selected: 0 0 0 1px rgb(255 255 255 / 8%), 0 18px 48px rgb(0 0 0 / 32%);
+  --theme-shadow-control: 0 10px 30px rgb(0 0 0 / 24%);
+  --theme-shadow-fullscreen: 0 28px 120px rgb(0 0 0 / 58%);
+}
+
+/* Standard shadcn/ui tokens remain available to reusable UI components. */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}

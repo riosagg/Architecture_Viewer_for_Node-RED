@@ -1,0 +1,63 @@
+.print-tools {
+  width: min(28rem, calc(100% - 2rem)); margin: auto; padding: 1.5rem; border: 1px solid var(--theme-outline);
+  border-radius: 12px; background: var(--theme-panel); color: var(--theme-heading);
+}
+.print-tools::backdrop { background: rgb(0 0 0 / 65%); }
+.print-tools h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+.print-tools label { display: block; font-size: .85rem; margin-bottom: .4rem; }
+.print-tools select { width: 100%; background: var(--theme-input); border: 1px solid var(--theme-outline); border-radius: 6px; padding: .5rem; }
+.print-tools p { font-size: .85rem; margin-top: 1rem; }
+.print-tools-note { color: var(--theme-muted); }
+.print-tools-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.25rem; }
+.print-tools button { border: 1px solid var(--theme-outline); border-radius: 6px; padding: .4rem .8rem; cursor: pointer; }
+.print-tools button.print-primary { background: var(--theme-accent); color: var(--theme-on-accent); }
+.print-tools button:disabled { opacity: .4; cursor: wait; }
+.print-tools :is(button, select):focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
+.architecture-print-pages {
+  position: absolute; left: -100000px; top: 0; width: var(--print-width); background: white; color: #172e37;
+  font-family: sans-serif; font-size: 10pt; line-height: 1.5; color-scheme: light;
+  --theme-heading: #102c35; --theme-body-strong: #253e48; --theme-body: #334b55; --theme-body-soft: #425965;
+  --theme-muted: #425965; --theme-subtle: #556a74; --theme-outline: #334155; --theme-highlight: #102c35;
+  --theme-node: #ffffff; --theme-node-hover: #ffffff; --theme-lane: #f5f9fa; --theme-edge-label: #ffffff;
+  --theme-accent: #036876; --theme-accent-soft: #036876; --theme-accent-text: #075985; --theme-accent-fill: #0ea5e9;
+  --theme-danger: #b91c1c; --theme-danger-text: #7f1d1d; --theme-danger-soft: #b91c1c; --theme-danger-surface: #fee2e2;
+  --theme-success-text: #14532d; --theme-warning-text: #713f12; --theme-proof-text: #581c87;
+  --theme-neutral-fill: #94a3b8; --theme-edge-marker: #475569; --theme-shadow-node: none; --theme-shadow-lane: none;
+}
+.architecture-print-pages *, .architecture-print-pages *::before, .architecture-print-pages *::after { animation: none !important; transition: none !important; box-sizing: border-box; }
+.print-graph-page { height: calc(var(--print-height) - 1mm); display: flex; flex-direction: column; overflow: hidden; }
+.print-page-header { height: 29mm; flex: none; overflow: hidden; border-bottom: 1px solid #426572; }
+.print-kicker { text-transform: uppercase; letter-spacing: .09em; font-size: 8pt; color: #48616c; }
+.architecture-print-pages h1 { font-size: 17pt; font-weight: 700; line-height: 1.3; margin: 2mm 0; }
+.print-page-header :is(h1, p) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.print-graph-frame { position: relative; flex: 1; min-height: 0; overflow: hidden; contain: strict; }
+.print-scene-transform { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; }
+/* A large host causes Chromium to shrink the entire printed document. World
+   coordinates live in absolutely positioned children; only the host is tiny. */
+.print-scene { width: 1px; height: 1px; }
+.print-scene .react-flow { overflow: visible !important; background: none !important; }
+.print-scene .react-flow__handle { opacity: 0; }
+.print-scene .react-flow__attribution { width: max-content; white-space: nowrap; font-size: 9px; }
+.print-page-footer { height: 10mm; flex: none; border-top: 1px solid #426572; display: flex; flex-direction: column; justify-content: center; font-size: 8pt; }
+.print-result-details { break-before: page; padding-top: 1mm; }
+.print-result-details h2 { font-size: 13pt; font-weight: 600; margin: 7mm 0 2mm; break-after: avoid; }
+.print-metadata { display: grid; grid-template-columns: 38mm minmax(0, 1fr); gap: 1mm 4mm; margin: 5mm 0; }
+.print-metadata dt { color: #48616c; }
+.print-result-details :is(td, th, dd, li, p, strong, div) { overflow-wrap: anywhere; white-space: pre-wrap; }
+.print-result-details table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.print-result-details th { text-align: left; border-block: 1px solid #426572; background: #eef4f6; }
+.print-result-details :is(td, th) { vertical-align: top; padding: 2mm; border-bottom: 1px solid #c4d2d8; }
+.print-result-details th:first-child { width: 30%; }
+.print-result-details th:nth-child(2) { width: 15%; }
+.print-result-details thead { display: table-header-group; }
+.print-result-details tr { break-inside: avoid; }
+.print-result-details :is(p, li) { orphans: 2; widows: 2; }
+.print-result-details li { margin-bottom: 1mm; }
+.print-secondary { color: #48616c; font-size: 8pt; }
+@media print {
+  html:has(.architecture-print-root[data-ready="true"]), body:has(.architecture-print-root[data-ready="true"]) { margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; background: white !important; color-scheme: light; }
+  body:has(.architecture-print-root[data-ready="true"]) > :not(.architecture-print-root) { display: none !important; }
+  .architecture-print-root[data-ready="true"] { display: block !important; }
+  .architecture-print-root[data-ready="true"] .architecture-print-pages { position: static; left: auto; width: var(--print-width); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .architecture-print-root .print-tools, .architecture-print-root .print-tools::backdrop { display: none !important; }
+}

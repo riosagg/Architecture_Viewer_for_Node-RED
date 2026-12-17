@@ -1,0 +1,46 @@
+{
+  "runId": "GENERATOR_DEMO_NEG_TOKEN_LEAK",
+  "flow": "Generator Demo Negative Token Leak",
+  "scenario": "NEG_TOKEN_LEAK",
+  "exportedAt": "2026-06-13T00:05:00.000Z",
+  "payload": {
+    "mode": "negative",
+    "assertions": [
+      {
+        "stage": "Assert Input Gateway",
+        "pass": true,
+        "rule": "Input accepts only normalized content envelopes.",
+        "failures": []
+      },
+      {
+        "stage": "Assert Policy Rule",
+        "pass": true,
+        "rule": "Policy rule receives scoped request metadata.",
+        "failures": []
+      },
+      {
+        "stage": "Assert Client Runtime",
+        "pass": false,
+        "rule": "Client runtime must not forward reusable access tokens.",
+        "failures": [
+          "Reusable token was observed in an outbound client runtime signal."
+        ]
+      }
+    ]
+  },
+  "finalInspect": {
+    "stage": "negative",
+    "assertionReport": {
+      "status": "FAIL_EXPECTED",
+      "total": 3,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        {
+          "stage": "Assert Client Runtime",
+          "message": "Reusable token was observed in an outbound client runtime signal."
+        }
+      ]
+    }
+  }
+}

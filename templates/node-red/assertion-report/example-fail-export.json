@@ -1,0 +1,39 @@
+{
+  "exportedAt": "2026-06-13T12:00:00.000Z",
+  "flow": "Template Assertion Demo",
+  "runId": "template_negative_demo",
+  "scenario": "NEG_CLIENT_TELEMETRY_LEAK",
+  "isNegativeTest": true,
+  "finalInspect": {
+    "stage": "Final Assertion Report",
+    "assertionReport": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "status": "FAIL_EXPECTED",
+      "failures": [
+        {
+          "stage": "Assert Client Runtime",
+          "pass": false,
+          "failures": [
+            "Synthetic forbidden telemetry marker was detected."
+          ]
+        }
+      ]
+    }
+  },
+  "payload": {
+    "mode": "Synthetic demo",
+    "events": [],
+    "assertions": [
+      {
+        "stage": "Assert Client Runtime",
+        "pass": false,
+        "rule": "Synthetic client telemetry must not contain the forbidden marker.",
+        "failures": [
+          "Synthetic forbidden telemetry marker was detected."
+        ]
+      }
+    ]
+  }
+}

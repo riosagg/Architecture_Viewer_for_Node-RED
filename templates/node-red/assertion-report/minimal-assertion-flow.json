@@ -1,0 +1,154 @@
+[
+  {
+    "id": "assertion-demo",
+    "type": "tab",
+    "label": "Assertion Report Starter",
+    "disabled": false,
+    "info": "Synthetic data only. Does not expose APIs or write local files."
+  },
+  {
+    "id": "pass",
+    "type": "inject",
+    "z": "assertion-demo",
+    "name": "Synthetic PASS",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"mockLeak\":false}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 120,
+    "wires": [
+      [
+        "prepare"
+      ]
+    ]
+  },
+  {
+    "id": "negative",
+    "type": "inject",
+    "z": "assertion-demo",
+    "name": "Expected FAIL",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"mockLeak\":true}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 200,
+    "wires": [
+      [
+        "prepare"
+      ]
+    ]
+  },
+  {
+    "id": "prepare",
+    "type": "function",
+    "z": "assertion-demo",
+    "name": "Prepare demo",
+    "func": "msg.flow = \"Template Assertion Demo\";\nmsg.isNegativeTest = msg.payload.mockLeak === true;\nmsg.scenario = msg.isNegativeTest ? \"NEG_CLIENT_TELEMETRY_LEAK\" : \"STANDARD_PASS\";\nmsg.runId = (msg.isNegativeTest ? \"template_negative_\" : \"template_standard_pass_\") + Date.now();\nmsg.payload.mode = \"Synthetic demo\";\nmsg.payload.events = [];\nmsg.payload.assertions = [];\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 340,
+    "y": 160,
+    "wires": [
+      [
+        "assert"
+      ]
+    ]
+  },
+  {
+    "id": "assert",
+    "type": "function",
+    "z": "assertion-demo",
+    "name": "Assert Client Runtime",
+    "func": "const payload = msg.payload;\nif (!payload || typeof payload !== \"object\" || Array.isArray(payload)) {\n  node.error(\"Expected an object payload.\", msg);\n  return null;\n}\nconst pass = payload.mockLeak !== true;\npayload.assertions = Array.isArray(payload.assertions) ? payload.assertions : [];\npayload.assertions.push({\n  stage: \"Assert Client Runtime\",\n  pass,\n  rule: \"Synthetic client telemetry must not contain the forbidden marker.\",\n  failures: pass ? [] : [\"Synthetic forbidden telemetry marker was detected.\"],\n});\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 160,
+    "wires": [
+      [
+        "report"
+      ]
+    ]
+  },
+  {
+    "id": "report",
+    "type": "function",
+    "z": "assertion-demo",
+    "name": "Final Assertion Report",
+    "func": "const assertions = Array.isArray(msg.payload?.assertions) ? msg.payload.assertions : [];\nconst isFailure = (item) => item.pass === false || (Array.isArray(item.failures) && item.failures.length > 0);\nconst failures = assertions.filter(isFailure);\nconst passed = assertions.filter((item) => item.pass === true && !isFailure(item)).length;\nconst status = failures.length > 0\n  ? (msg.isNegativeTest === true ? \"FAIL_EXPECTED\" : \"FAIL\")\n  : assertions.length > 0 && passed === assertions.length ? \"PASS\" : \"UNKNOWN\";\nmsg.finalInspect = {\n  stage: \"Final Assertion Report\",\n  assertionReport: { total: assertions.length, passed, failed: failures.length, status, failures },\n};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 800,
+    "y": 160,
+    "wires": [
+      [
+        "export"
+      ]
+    ]
+  },
+  {
+    "id": "export",
+    "type": "function",
+    "z": "assertion-demo",
+    "name": "Export JSON",
+    "func": "const payload = msg.payload;\nmsg.payload = JSON.stringify({\n  exportedAt: new Date().toISOString(),\n  flow: msg.flow || \"Template Validation\",\n  runId: msg.runId || (\"template_\" + Date.now()),\n  scenario: msg.scenario,\n  isNegativeTest: msg.isNegativeTest === true,\n  finalInspect: msg.finalInspect,\n  payload: { mode: payload?.mode || \"Synthetic demo\", events: payload?.events || [], assertions: payload?.assertions || [] },\n}, null, 2);\n// Send to Debug by default. Add a server-local File node only after choosing a safe destination.\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1030,
+    "y": 160,
+    "wires": [
+      [
+        "output"
+      ]
+    ]
+  },
+  {
+    "id": "output",
+    "type": "debug",
+    "z": "assertion-demo",
+    "name": "Export JSON (payload)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1260,
+    "y": 160,
+    "wires": []
+  }
+]

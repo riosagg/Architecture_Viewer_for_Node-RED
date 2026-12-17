@@ -1,0 +1,29 @@
+{
+  "exportedAt": "2026-06-13T12:00:00.000Z",
+  "flow": "Template Assertion Demo",
+  "runId": "template_standard_pass_demo",
+  "scenario": "STANDARD_PASS",
+  "isNegativeTest": false,
+  "finalInspect": {
+    "stage": "Final Assertion Report",
+    "assertionReport": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "PASS",
+      "failures": []
+    }
+  },
+  "payload": {
+    "mode": "Synthetic demo",
+    "events": [],
+    "assertions": [
+      {
+        "stage": "Assert Client Runtime",
+        "pass": true,
+        "rule": "Synthetic client telemetry must not contain the forbidden marker.",
+        "failures": []
+      }
+    ]
+  }
+}

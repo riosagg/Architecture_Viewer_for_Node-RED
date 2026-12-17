@@ -1,0 +1,13 @@
+/* Optional user stylesheet, loaded after the defaults.
+ * Edit CSS variables here without changing React components.
+ * For the included light palette, uncomment the following import:
+ */
+/* @import "./themes/light.css"; */
+
+/* Example:
+:root {
+  --theme-accent: #f9b875;
+  --theme-font-sans: Georgia, serif;
+  --radius: 0.25rem;
+}
+*/

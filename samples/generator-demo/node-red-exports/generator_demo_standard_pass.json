@@ -1,0 +1,39 @@
+{
+  "runId": "GENERATOR_DEMO_STANDARD_PASS",
+  "flow": "Generator Demo Standard PASS",
+  "scenario": "STANDARD_PASS",
+  "exportedAt": "2026-06-13T00:00:00.000Z",
+  "payload": {
+    "mode": "standard",
+    "assertions": [
+      {
+        "stage": "Assert Input Gateway",
+        "pass": true,
+        "rule": "Input accepts only normalized content envelopes.",
+        "failures": []
+      },
+      {
+        "stage": "Assert Policy Rule",
+        "pass": true,
+        "rule": "Policy rule receives scoped request metadata.",
+        "failures": []
+      },
+      {
+        "stage": "Assert Client Runtime",
+        "pass": true,
+        "rule": "Client runtime receives delivery references without raw secrets.",
+        "failures": []
+      }
+    ]
+  },
+  "finalInspect": {
+    "stage": "standard",
+    "assertionReport": {
+      "status": "PASS",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "failures": []
+    }
+  }
+}
